@@ -1,4 +1,4 @@
-package oops.classes;
+package oops.classes_and_objects;
 
 // =====================================================================
 // TOPIC 1: JAVA CLASSES & OBJECTS

@@ -2,8 +2,9 @@ package oops.fourpillars;
 
 // =====================================================================
 // TOPIC 14: JAVA ABSTRACTION
-// - Abstraction hides internal implementation details and exposes only
-//   essential features to the user (achieved via abstract classes or interfaces).
+// - Abstraction hides internal implementation details and exposes only essential features to the user (achieved via abstract classes or interfaces).
+// Meaning- It displays only the necessary information while hiding internal implementation details.
+// For example, a person can drive a car using the steering wheel, brakes, and accelerator without understanding every internal part of the engine.
 // - Rules of 'abstract':
 //   1. Abstract class: Restricted class that CANNOT be instantiated with 'new'.
 //      To use it, another class must inherit it with 'extends'.

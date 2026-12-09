@@ -2,7 +2,9 @@ package oops.fourpillars;
 
 // =====================================================================
 // TOPIC 8: JAVA ENCAPSULATION
+// Encapsulation combines data and the methods that work on it within a single unit.
 // - Meaning: Make sure "sensitive" data is hidden from outside users.
+// - For example, a bank account can prevent users from directly changing its balance and provide methods for depositing or withdrawing money.
 // - How to achieve it:
 //   1. Declare class attributes as 'private'.
 //   2. Provide 'public' get (getter) and set (setter) methods to read

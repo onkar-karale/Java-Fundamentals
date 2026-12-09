@@ -39,14 +39,45 @@ public class Inheritance {
     }
     // static class MiniTruck extends SealedTruck {} // Compilation error!
 
+    static class Calculator {
+        public int add(int a, int b) {
+            return a + b;
+        }
+        public int subtract(int a, int b) {
+            return a - b;
+        }
+    }
+
+    static class Advcalculator extends Calculator {
+        public int multiply(int a, int b) {
+            return a * b;
+        }
+        public int divide(int a, int b) {
+            if (b == 0) {
+                throw new IllegalArgumentException("Cannot divide by zero.");
+            }
+            return a / b;
+        }
+    }
+
     void main() {
         Car myCar = new Car();
+//        Calculator calc = new Calculator();
+        Advcalculator advCalc = new Advcalculator();
 
         // Calling method inherited from Vehicle superclass
         myCar.honk();
+        int add = advCalc.add(5, 3);
+        int subtract = advCalc.subtract(5, 3);
+        int multiply = advCalc.multiply(5, 3);
+        int divide = advCalc.divide(5, 3);
 
         // Accessing inherited 'brand' field + Car's own 'modelName'
         IO.println(myCar.brand + " " + myCar.getModelName());
+        IO.println("Addition: " + add);
+        IO.println("Subtraction: " + subtract);
+        IO.println("Multiplication: " + multiply);
+        IO.println("Division: " + divide);
     }
 }
 

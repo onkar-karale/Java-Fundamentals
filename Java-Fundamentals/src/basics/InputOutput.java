@@ -3,7 +3,7 @@ package basics;
 import java.util.Scanner;
 
 public class InputOutput {
-    public static void main(String[] args){
+    void main(){
         // Create a Scanner object to read input from System.in (keyboard)
         Scanner scanner = new Scanner(System.in);
 

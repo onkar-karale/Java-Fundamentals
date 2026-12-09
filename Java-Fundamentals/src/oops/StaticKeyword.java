@@ -1,21 +1,24 @@
-package basics;
+package oops;
 
 // =====================================================================
 // TOPIC: JAVA 'static' KEYWORD & STATIC METHODS
-// - 'static' means a member belongs to the CLASS itself, NOT to any
-//   individual object instance.
+// - 'static' means a member belongs to the CLASS itself, NOT to any individual object instance.
+//
 // - Memory Model:
 //   - Instance variables -> Each 'new' object gets its own copy on the Heap.
 //   - Static variables   -> Loaded ONCE per class and shared by ALL objects.
+//
 // - 4 Main Uses of 'static':
 //   1. Static Variables  : Shared state or constants (static final).
 //   2. Static Methods    : Utility/helper methods called via ClassName.method().
 //   3. Static Block      : static { ... } runs ONCE when the class loads.
 //   4. Static Nested Class: Inner class usable without an outer class object.
+//
 // - THE GOLDEN RULE:
 //   - Static methods CANNOT directly access non-static fields/methods or
 //     use 'this' / 'super' (because no object is guaranteed to exist).
 //   - Instance methods CAN freely access both static and non-static members.
+//
 // - WHY 'public static void main(String[] args)' IS STATIC:
 //   - When a Java app launches, zero objects exist yet. Marking 'main'
 //     static lets the JVM call ClassName.main(args) directly without
@@ -23,6 +26,25 @@ package basics;
 //   - (Modern JDK 25+ also allows shorthand 'void main()' by auto-creating
 //     an instance behind the scenes, but classic static main remains the
 //     standard in Spring Boot and enterprise codebases.)
+//
+// -  Why Static Methods Cannot Access Instance Variables
+//    A static method cannot directly read or modify non-static (instance) variables—nor can it use this or
+//    super keywords—for three architectural reasons in Java:
+//    1. No Object Instance Exists (Absence of this ): Static methods belong to the class blueprint and can be
+//    invoked before any object is instantiated (e.g., FixedDeposit.getBankPolicy() ). Because no object is tied
+//    to the call, the JVM does not pass a hidden this reference into the method's stack frame. Without this ,
+//    the compiler has no memory address to resolve which object's instance variable you want.
+//    2. Ambiguity Across Multiple Instances: Even if 1,000 FixedDeposit objects exist in the heap—each with
+//    its own amount (100, 200, 50, 1000)—a static method runs at the class level without being bound to any
+//    single one of them. Referring to amount inside a static method is ambiguous: should it read FD1.amount
+//    or FD2.amount ?
+//    3. Lifecycle & Memory Timing Mismatch: Static members are initialized when the class is first loaded by the
+//    ClassLoader (stored in Metaspace), whereas instance variables only come into existence later when new
+//    allocates an object on the heap.
+//    How to Access Instance Variables Inside a Static Method
+//    If a static method genuinely needs to inspect or modify an instance variable, you must explicitly pass an
+//    object reference into the static method as a parameter (e.g., printDetails(FixedDeposit fd) ) and
+//    access the field through that reference ( fd.amount ).
 // =====================================================================
 public class StaticKeyword {
 
@@ -89,7 +111,7 @@ public class StaticKeyword {
     }
 
     // CLASSIC STATIC MAIN: JVM calls StaticKeyword.main(args) directly with zero objects created
-    public static void main(String[] args) {
+    void main() {
         // Calling static method directly without creating any object
         double bill = StaticKeyword.calculateTotalWithTax(1000.00);
         IO.println("1. Static Utility Method -> Bill with 18%% tax: INR %.2f%n".formatted(bill));

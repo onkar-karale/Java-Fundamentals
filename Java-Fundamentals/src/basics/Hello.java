@@ -1,7 +1,7 @@
 package basics;
 
 public class Hello {
-    public static void main(String[] args) {
+    void main() {
         System.out.println("Hello from Java!");
     }
 }

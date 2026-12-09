@@ -4,7 +4,7 @@ import java.time.LocalDate;
 
 public class Welcome {
     // ENTRY POINT (Where execution begins)
-    public static void main(String[] args) {
+    void main() {
         LocalDate today = LocalDate.now();
         printWelcome("Onkar", today);
     }

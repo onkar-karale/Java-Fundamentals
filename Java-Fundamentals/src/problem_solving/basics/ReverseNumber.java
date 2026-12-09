@@ -12,7 +12,7 @@ public class ReverseNumber {
         return reversed;
     }
 
-    public static void main(String[] args) {
+    void main() {
         IO.println("1234  -> " + reverse(1234));
         IO.println("1200  -> " + reverse(1200));
         IO.println("7     -> " + reverse(7));

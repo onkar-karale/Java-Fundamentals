@@ -1,4 +1,4 @@
-package oops.constructors;
+package oops;
 
 // =====================================================================
 // TOPIC 6: JAVA 'this' KEYWORD

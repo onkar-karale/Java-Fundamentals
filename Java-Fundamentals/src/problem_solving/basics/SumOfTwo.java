@@ -6,7 +6,7 @@ public class SumOfTwo {
         return result;
     }
 
-    public static void main(String[] args){
+    void main(){
         IO.println("Sum of two numbers are: " + sumOfTwoNumbers(10, 20));
     }
 }

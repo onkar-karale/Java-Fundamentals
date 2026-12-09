@@ -1,17 +1,34 @@
 package basics;
 
 // =====================================================================
+//
 // JAVA VARIABLES, DATA TYPES, WRAPPERS, STRINGS & SCOPES
 //
 // 1. VARIABLES:
 //    - Named containers that store data with a fixed type checked at compile time.
 //    - Declared as: <type> <name> = <value>; (can be updated unless 'final').
 //
-// 2. DATA TYPES:
+// 2. DATA TYPES & Runtime Memory Allocation:
 //    - Primitive Types (8) : byte, short, int, long (L), float (f), double,
 //                            boolean, char. Fast raw values; CANNOT be null.
 //    - Reference Types     : String, Arrays, Objects, Wrapper Classes. Store
 //                            memory references; CAN be null.
+//
+//    Java categorizes variables into two fundamental groups based on how their data is stored in JVM memory:
+//    Primitive Data Types: Types such as int , boolean , double , and float store actual literal values
+//    directly inside their allocated memory slot.
+//    Non-Primitive (Reference) Data Types: Class instances, arrays, and interfaces store memory references
+//    (addresses) pointing to objects created in the heap.
+//
+//    1. Stack Memory (Thread-Specific):
+//    Stores local primitive variables (e.g., int x = 10; ).
+//    Stores object reference variables (e.g., Students holding address @123 ).
+//    Follows LIFO (Last-In, First-Out) order; memory is automatically reclaimed when a method finishes execution.
+//
+//    2, Heap Memory (Shared Across Threads):
+//    Stores all actual object instances created via the new keyword along with their instance attributes.
+//    For example, new Student() allocates an object at @123 containing age = 18 and marks = 90 .
+//    Managed by Java's Garbage Collector when no stack references point to an object.
 //
 // 3. 'final' & 'var':
 //    - 'final' : Constant variable—can be assigned only once (like JS const).
@@ -36,7 +53,9 @@ package basics;
 // 7. SCOPE OF VARIABLES:
 //    - Block Scope  : Accessible only inside the { ... } block where declared.
 //    - Method Scope : Accessible only inside the method where declared.
+//
 // =====================================================================
+
 public class VariablesAndTypes {
     void main() {
         // Variables allow programs to store and manipulate information.
